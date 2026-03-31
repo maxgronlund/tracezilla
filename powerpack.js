@@ -1,12 +1,22 @@
-(function () {
-  function helloWorld() {
-    alert("hello world");
+(function (global) {
+  const Powerpack = {
+    helloWorld() {
+      alert("hello world");
+    },
+
+    init() {
+      this.helloWorld();
+    }
+  };
+
+  // expose ONE global (like Bootstrap does)
+  global.Powerpack = Powerpack;
+
+  // auto init (DOM ready safe)
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => Powerpack.init());
+  } else {
+    Powerpack.init();
   }
 
-  // Run when DOM is ready (safe with jQuery present or not)
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", helloWorld);
-  } else {
-    helloWorld();
-  }
-})();
+})(window);
